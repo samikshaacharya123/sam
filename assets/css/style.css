@@ -1,0 +1,211 @@
+/* Gharsahayogi UI Theme
+   - Bootstrap-friendly, modern, clean, responsive
+   - Focus: cards, dashboards, forms, tables, navbar, ratings
+*/
+
+:root{
+  --gh-primary: #0d6efd;
+  --gh-primary-600: #0b5ed7;
+  --gh-ink: #0b1320;
+  --gh-muted: #6b7280;
+  --gh-surface: #ffffff;
+  --gh-bg: #f4f7fb;
+  --gh-border: rgba(15, 23, 42, 0.10);
+  --gh-shadow: 0 12px 30px rgba(2, 8, 23, 0.10);
+  --gh-shadow-sm: 0 8px 20px rgba(2, 8, 23, 0.08);
+  --gh-radius: 16px;
+  --gh-radius-sm: 12px;
+  --gh-star: #f59f00;
+  --gh-success: #198754;
+  --gh-danger: #dc3545;
+  --gh-warning: #ffc107;
+}
+
+/* Base */
+html, body { height: 100%; }
+body{
+  background: var(--gh-bg);
+  color: var(--gh-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a{ text-underline-offset: 2px; }
+.text-muted{ color: var(--gh-muted) !important; }
+
+/* Navbar */
+.navbar.bg-primary{
+  background: linear-gradient(90deg, #0d6efd 0%, #0b5ed7 55%, #0a58ca 100%) !important;
+}
+.navbar .navbar-brand{
+  letter-spacing: .2px;
+}
+.navbar .nav-link{
+  opacity: .92;
+}
+.navbar .nav-link:hover{ opacity: 1; }
+.navbar .nav-link.active{
+  opacity: 1;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* Hero */
+.gh-hero{
+  background:
+    radial-gradient(1200px 600px at 12% 10%, rgba(255,255,255,.22), transparent 60%),
+    radial-gradient(800px 500px at 82% 22%, rgba(255,255,255,.18), transparent 62%),
+    linear-gradient(120deg, #0d6efd 0%, #0b2a4a 100%);
+  color: #fff;
+}
+.gh-hero .lead{ opacity: .92; }
+.gh-hero .btn.btn-light{
+  color: #0b2a4a;
+}
+
+/* Cards */
+.card{
+  border: 1px solid var(--gh-border);
+  border-radius: var(--gh-radius);
+}
+.card.shadow-sm{
+  box-shadow: var(--gh-shadow-sm) !important;
+}
+.card-hover{
+  transition: transform .14s ease, box-shadow .14s ease, border-color .14s ease;
+}
+.card-hover:hover{
+  transform: translateY(-3px);
+  box-shadow: var(--gh-shadow);
+  border-color: rgba(13, 110, 253, 0.25);
+}
+.card .card-body{ padding: 1.15rem; }
+
+/* Buttons */
+.btn{
+  border-radius: 12px;
+  padding: .58rem .9rem;
+}
+.btn-sm{
+  border-radius: 10px;
+  padding: .38rem .65rem;
+}
+.btn-primary{
+  background: var(--gh-primary);
+  border-color: var(--gh-primary);
+}
+.btn-primary:hover{
+  background: var(--gh-primary-600);
+  border-color: var(--gh-primary-600);
+}
+.btn-outline-primary{
+  border-color: rgba(13,110,253,.55);
+}
+.btn-outline-primary:hover{
+  background: rgba(13,110,253,.08);
+  color: var(--gh-primary-600);
+}
+
+/* Forms */
+.form-control, .form-select{
+  border-radius: 12px;
+  border-color: var(--gh-border);
+}
+.form-control:focus, .form-select:focus{
+  border-color: rgba(13,110,253,.5);
+  box-shadow: 0 0 0 .2rem rgba(13,110,253,.12);
+}
+.form-text{
+  color: var(--gh-muted);
+}
+
+/* Tables */
+.table{
+  margin-bottom: 0;
+}
+.table td, .table th{ vertical-align: middle; }
+.table thead th{
+  font-weight: 600;
+}
+.table-responsive{
+  border-radius: var(--gh-radius);
+}
+
+/* Alerts */
+.alert{
+  border-radius: 14px;
+  border: 1px solid var(--gh-border);
+}
+
+/* Badges */
+.badge{
+  border-radius: 999px;
+  letter-spacing: .2px;
+}
+
+/* Dashboard stat cards (optional utility) */
+.gh-stat{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.gh-stat .gh-stat__label{
+  color: var(--gh-muted);
+  font-size: .85rem;
+}
+.gh-stat .gh-stat__value{
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+/* Rating stars (display) */
+.rating-stars{
+  letter-spacing: 1px;
+  font-size: 0.98rem;
+  white-space: nowrap;
+}
+.rating-stars .on{ color: var(--gh-star); }
+.rating-stars .off{ color: rgba(245,159,0,.22); }
+
+/* Rating input widget (Phase 4/5 compatible) */
+.gh-rating-input{
+  display: inline-flex;
+  flex-direction: row-reverse;
+  gap: 6px;
+}
+.gh-rating-input input{ display: none; }
+.gh-rating-input label{
+  cursor: pointer;
+  font-size: 1.35rem;
+  line-height: 1;
+  color: rgba(245,159,0,.25);
+  transition: transform .08s ease, color .12s ease;
+  user-select: none;
+}
+.gh-rating-input label:hover{ transform: translateY(-1px); }
+.gh-rating-input input:checked ~ label,
+.gh-rating-input label:hover,
+.gh-rating-input label:hover ~ label{
+  color: var(--gh-star);
+}
+
+/* Footer */
+footer{
+  background: var(--gh-surface);
+}
+
+/* Utility */
+.rounded-4{ border-radius: 18px !important; }
+.border-top{ border-top: 1px solid var(--gh-border) !important; }
+.border-bottom{ border-bottom: 1px solid var(--gh-border) !important; }
+.bg-light{ background-color: var(--gh-bg) !important; }
+
+/* Responsive tweaks */
+@media (max-width: 575.98px){
+  .btn{ width: 100%; }
+  .navbar .dropdown-menu{ width: 100%; }
+  .card .card-body{ padding: 1rem; }
+}
+
